@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-kogan-red: #E63329;
+  --color-kogan-dark: #1A1A1A;
+}
+
+/* Hide scrollbar but keep scroll */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Widescreen three-panel grid ────────────────── */
+
+.app-grid {
+  display: grid;
+  grid-template-rows: auto 1fr auto; /* header · panels · command bar */
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.panel-grid {
+  display: grid;
+  gap: 1px;
+  background: #e5e7eb; /* gray-200 — visible as thin borders via gap */
+  overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  .panel-grid {
+    grid-template-columns: 280px 1fr 220px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .panel-grid {
+    grid-template-columns: 240px 1fr;
+  }
+  .panel-right {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .panel-grid {
+    grid-template-columns: 1fr;
+  }
+  .panel-left,
+  .panel-right {
+    display: none;
+  }
+  .panel-grid.mobile-tab-left .panel-left {
+    display: block;
+  }
+  .panel-grid.mobile-tab-right .panel-right {
+    display: block;
+  }
+  .panel-grid.mobile-tab-left .panel-center,
+  .panel-grid.mobile-tab-right .panel-center {
+    display: none;
+  }
+}
+
+.panel {
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #fafafa;
+  scrollbar-width: thin;
+}
+
+.panel-center {
+  background: #ffffff;
+}
+
+/* ── Form inputs ──────────────────────────────── */
+
+.form-input {
+  width: 100%;
+  padding: 0.5rem 0.625rem;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  color: #1a1a1a;
+  background: #fafafa;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.625rem;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.form-input:focus {
+  border-color: #e63329;
+  box-shadow: 0 0 0 3px rgba(230, 51, 41, 0.08);
+}
+
+.form-input::placeholder {
+  color: #9ca3af;
+}
